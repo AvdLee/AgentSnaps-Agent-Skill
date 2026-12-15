@@ -1,0 +1,14 @@
+{
+  "name": "agentsnaps",
+  "version": "0.1.0",
+  "description": "Visually review what your coding agents build: screenshots, comments on elements and feedback sent back to the agent, using the agentsnaps CLI.",
+  "author": {
+    "name": "Antoine van der Lee",
+    "email": "support@agentsnaps.ai"
+  },
+  "repository": "https://github.com/AvdLee/AgentSnaps-Agent-Skill",
+  "license": "MIT",
+  "keywords": ["agentsnaps", "visual-review", "screenshots", "ui", "feedback", "code-review"],
+  "skills": ["skills/agentsnaps"],
+  "homepage": "https://agentsnaps.ai"
+}

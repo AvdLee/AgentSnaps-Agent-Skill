@@ -1,0 +1,21 @@
+name: agentsnaps
+version: "0.1.0"
+description: >-
+  Visually review what your coding agents build: capture screenshots of UI
+  changes, publish them as a review, watch for the developer's feedback and
+  publish updated revisions with the agentsnaps CLI.
+author:
+  name: Antoine van der Lee
+  email: support@agentsnaps.ai
+repository: https://github.com/AvdLee/AgentSnaps-Agent-Skill
+license: MIT
+keywords:
+  - agentsnaps
+  - visual-review
+  - screenshots
+  - feedback
+skills:
+  - skills/agentsnaps
+interface:
+  display_name: "AgentSnaps"
+  short_description: "Review what your agent builds, visually."

@@ -1,0 +1,24 @@
+name: Content correction
+description: A command, flag, code sample or claim in the skill or the docs is wrong or out of date.
+labels: ["content"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File and section
+      placeholder: "skills/agentsnaps/references/element-metadata.md, Declaring what changed"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: The command output, for example `agentsnaps add --help`, that shows the difference.
+    validations:
+      required: true

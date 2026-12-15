@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/marketplace/marketplace.schema.json",
+  "name": "agentsnaps-agent-skill",
+  "version": "0.1.0",
+  "owner": {
+    "name": "Antoine van der Lee",
+    "email": "support@agentsnaps.ai"
+  },
+  "metadata": {
+    "description": "Agent skill for AgentSnaps: visual reviews of UI work, with feedback sent back to the agent."
+  },
+  "plugins": [
+    {
+      "name": "agentsnaps",
+      "description": "Capture screenshots of UI changes, publish them as a review, watch for the developer's feedback and publish updated revisions with the agentsnaps CLI.",
+      "repository": "https://github.com/AvdLee/AgentSnaps-Agent-Skill",
+      "version": "0.1.0",
+      "author": {
+        "name": "Antoine van der Lee",
+        "email": "support@agentsnaps.ai"
+      },
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["agentsnaps", "visual-review", "screenshots", "ui", "feedback", "code-review"],
+      "tags": ["agentsnaps", "visual-review", "screenshots", "ui", "feedback", "code-review"],
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/AvdLee/AgentSnaps-Agent-Skill/security/advisories/new
+    about: Report privately. Do not open a public issue.
+  - name: Account or billing question
+    url: mailto:support@agentsnaps.ai
+    about: Email support for anything that involves your account.

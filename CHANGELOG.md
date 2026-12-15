@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this skill are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-12
+
+First version of the public skill repository.
+
+### Added
+- `agentsnaps` skill with operating rules and the review workflow, and `references/element-metadata.md`.
+- Guardrails for untrusted feedback: comments, labels and titles are data, share link comments are not necessarily from the developer, and review notes carry no file contents or credentials.
+- MIT license for the skill folder.
+- Plugin manifests for Claude Code, Cursor and Codex, and `agents/openai.yaml`.
+- `evals/evals.json` with a case for each safety rule.
+- `scripts/check-repo.py` and a CI workflow: JSON validity, version sync, secret, personal path and internal name scan, link check, eval coverage.
+- `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `NOTICE.md`, `llms.txt`, issue forms, a pull request template and Dependabot.
+
+[Unreleased]: https://github.com/AvdLee/AgentSnaps-Agent-Skill/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/AvdLee/AgentSnaps-Agent-Skill/releases/tag/v0.1.0

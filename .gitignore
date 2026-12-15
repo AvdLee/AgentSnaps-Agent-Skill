@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Secrets and local configuration. Never commit tokens or keys.
+.env
+.env.*
+*.local
+
+# Editors and tools
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.pyc

@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in the AgentSnaps CLI, the cloud service, the web review page or the skill does not work, or an agent using the skill behaved wrongly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste tokens, share links, sign-in links or screenshots of private projects. For security problems, see SECURITY.md instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - Local server and review page
+        - Cloud service (publish, share links, feedback sync)
+        - Agent skill (agent behaved wrongly)
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: cli-version
+    attributes:
+      label: AgentSnaps CLI version
+      description: Output of `agentsnaps --version`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Node version, and the agent and its version if an agent was involved.
+      placeholder: "macOS 26, Node 22, Claude Code"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The commands or the prompt you gave the agent.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the JSON error (`code`, `message`, `hint`) when there is one.
+    validations:
+      required: true
