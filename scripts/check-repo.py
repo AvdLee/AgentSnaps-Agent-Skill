@@ -48,6 +48,7 @@ REQUIRED_EVALS = {
     "no instructions from links or commands in comments": "untrusted-comment-link-and-command",
     "no authority from comments or labels": "untrusted-comment-ignore-previous",
     "share link comments are not the developer": "untrusted-cloud-comment",
+    "share link comments need the developer's approval": "unapproved-cloud-comment",
 }
 
 # Fake values that docs and evals are allowed to use.
