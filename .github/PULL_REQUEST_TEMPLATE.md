@@ -1,6 +1,6 @@
 ## What changed
 
-<!-- A short summary. This repository is a mirror: the maintainer ports accepted changes into the source repository by hand. -->
+<!-- A short summary of the change and why. -->
 
 ## How you checked it
 

@@ -1,23 +1,16 @@
 #!/usr/bin/env python3
 """Repository checks for the AgentSnaps Agent Skill.
 
-The same script runs in two places:
-
-  * In the source repository (`skill-repo/scripts/check-repo.py`). It checks the tree that will be
-    mirrored: `skill-repo/` (placed at the root of the public repository) plus `skills/agentsnaps/`.
-  * In the public repository (`scripts/check-repo.py`), where it checks the whole checkout.
-
 Usage:
 
-    python3 skill-repo/scripts/check-repo.py            # source repository
-    python3 scripts/check-repo.py                       # public repository
-    python3 scripts/check-repo.py --root <assembled>    # an assembled public tree
+    python3 scripts/check-repo.py                       # this checkout
+    python3 scripts/check-repo.py --root <dir>          # another directory laid out like this repository
     python3 scripts/check-repo.py --release 0.2.0       # also require a CHANGELOG entry for that version
 
 Checks:
   1. Every JSON file parses.
   2. Manifest versions agree and the CHANGELOG has a heading for that version.
-  3. No secret-looking values, personal paths, internal names, source repository references or em dashes
+  3. No secret-looking values, personal paths, internal names, references to non-public repositories or em dashes
      in any scanned file.
   4. Relative Markdown links and `references/...` paths resolve in the public layout.
   5. SKILL.md has a name matching its folder and a description.
@@ -88,8 +81,8 @@ FORBIDDEN_TERMS = [
     (re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b"), "id that looks like a database or account id"),
     (re.compile(r"\b[0-9a-f]{32}\b"), "32 character hex id (account id?)"),
     (re.compile(r"(?i)mission[ _-]?cont[r]ol"), "internal tool name"),
-    (re.compile(r"(?i)privat[e][ -]repo"), "source repository reference"),
-    (re.compile(r"AvdLee/AgentSnap[s](?![-\w])"), "source repository reference"),
+    (re.compile(r"(?i)privat[e][ -]repo"), "reference to a non-public repository"),
+    (re.compile(r"AvdLee/AgentSnap[s](?![-\w])"), "reference to a non-public repository"),
     (re.compile(r"(?i)TransactionMatch[e]r|FinanceInsig[h]ts"), "internal project name"),
     (re.compile(r"Eigen/agent-set[u]p"), "internal tooling path"),
     (re.compile(r"\u2014"), "em dash (house style: no em dashes)"),
@@ -134,19 +127,7 @@ def walk(base: Path, prefix: str = "") -> dict[str, Path]:
 
 
 def build_tree(root: Path | None) -> Tree:
-    if root is not None:
-        return Tree(walk(root.resolve()), f"tree {root}")
-    base = SELF.parent.parent
-    source_skill = base.parent / SKILL_DIR
-    if base.name == "skill-repo" and source_skill.is_dir():
-        files = walk(base)
-        # Files in skill-repo/ land at the root of the public repository, skills/agentsnaps/ next to them.
-        for key, value in walk(source_skill, prefix=SKILL_DIR + "/").items():
-            files.setdefault(key, value)
-        # The assemble script copies the skill's MIT license to the root when skill-repo has none.
-        if "LICENSE" not in files and f"{SKILL_DIR}/LICENSE" in files:
-            files["LICENSE"] = files[f"{SKILL_DIR}/LICENSE"]
-        return Tree(files, "source repository (skill-repo/ + skills/agentsnaps/)")
+    base = root.resolve() if root is not None else SELF.parent.parent
     return Tree(walk(base), f"repository {base}")
 
 
@@ -305,7 +286,7 @@ def run(root: Path | None, release: str | None) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--root", type=Path, help="check an assembled public tree instead of auto-detecting the layout")
+    parser.add_argument("--root", type=Path, help="check this directory instead of the checkout")
     parser.add_argument("--release", help="version about to be released")
     args = parser.parse_args()
 

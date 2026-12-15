@@ -9,6 +9,7 @@ All notable changes to this skill are listed here. The format follows [Keep a Ch
 - GitHub Copilot review instructions (`.github/copilot-instructions.md` and a path-specific file for `skills/`) that describe this repository as an Agent Skill.
 
 ### Changed
+- This repository is the source of truth for the skill. Pull requests are reviewed and merged here.
 - `SKILL.md` description and intro say when to skip the skill (changes with no visible output). The command table lists `feedback` once.
 
 ## [0.1.0] - 2026-12-12
