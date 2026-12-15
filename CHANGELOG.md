@@ -4,6 +4,13 @@ All notable changes to this skill are listed here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+- Light and dark README banner, and an animated example of the review loop right after the introduction.
+- GitHub Copilot review instructions (`.github/copilot-instructions.md` and a path-specific file for `skills/`) that describe this repository as an Agent Skill.
+
+### Changed
+- `SKILL.md` description and intro say when to skip the skill (changes with no visible output). The command table lists `feedback` once.
+
 ## [0.1.0] - 2026-12-12
 
 First version of the public skill repository.

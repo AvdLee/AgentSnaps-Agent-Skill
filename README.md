@@ -1,5 +1,11 @@
-<!-- TODO(banner): add a light and a dark banner (.github/banner/banner-light.png and banner-dark.png) and
-     replace this comment with a <picture> element that picks one by prefers-color-scheme. -->
+<p align="center">
+  <a href="https://agentsnaps.ai">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/banner/banner-dark.png">
+      <img src=".github/banner/banner-light.png" alt="AgentSnaps Agent Skill: review what your agent builds, from anywhere. agentsnaps.ai" width="720">
+    </picture>
+  </a>
+</p>
 
 # AgentSnaps Agent Skill
 
@@ -8,6 +14,10 @@ An Agent Skill for [AgentSnaps](https://agentsnaps.ai): visually review what you
 With the skill installed, your agent screenshots the UI it changed, publishes the screens as a review, and waits for your comments. You click an element on a screenshot, write a comment, and press **Send to agent**. The agent receives every comment with the element it points at, as JSON and as a ready-to-use prompt, applies it and publishes the next revision.
 
 Reviews are local by default: no account and no upload. The agent uses the cloud only when you ask for a share link that works on your phone.
+
+![The agent publishes a revision, a reviewer pins comments on the exact elements in a browser and on a phone, sends them to the agent in one batch, and revision 2 arrives with every comment answered.](images/how-it-works.gif)
+
+*The loop in 30 seconds: the agent publishes, you pin comments from a browser or phone, one tap sends them back, revision 2 arrives. [Watch it as a video](https://agentsnaps.ai/media/hero.mp4) or see [agentsnaps.ai](https://agentsnaps.ai).*
 
 ## The CLI is a separate install
 
@@ -49,6 +59,8 @@ skills/agentsnaps/
     element-metadata.md         element metadata format, Playwright recipes, declaring changes
 evals/evals.json                one eval per safety rule
 scripts/check-repo.py           secrets, personal paths, links, manifests and evals
+images/, .github/banner/        README banner and example animation
+.github/copilot-instructions.md how GitHub Copilot reviews changes here
 ```
 
 References load on demand, so the agent reads a file only when the task needs it.

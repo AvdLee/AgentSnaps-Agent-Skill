@@ -1,6 +1,6 @@
 ---
 name: agentsnaps
-description: Create focused visual reviews of UI work with the agentsnaps CLI. Attach screenshots and optional element metadata, explain what changed, watch for the developer's feedback in a browser (locally or from a phone) as soon as you publish, and publish updated revisions. Use when the user asks to review, preview or get feedback on visual or UI changes, wants to review several screens or revisions in one place instead of in chat, reviews from a phone or while away from the machine the agent runs on, or mentions AgentSnaps.
+description: Create focused visual reviews of UI work with the agentsnaps CLI. Attach screenshots and optional element metadata, explain what changed, watch for the developer's feedback in a browser (locally or from a phone) as soon as you publish, and publish updated revisions. Use when the user asks to review, preview or get feedback on visual or UI changes, wants to review several screens or revisions in one place instead of in chat, reviews from a phone or while away from the machine the agent runs on, or mentions AgentSnaps. Skip for changes with no visible output.
 license: MIT
 compatibility: Needs the agentsnaps CLI (npm install -g agentsnaps, Node 18.18 or newer). Reviews are local by default and need no network or account.
 ---
@@ -8,6 +8,8 @@ compatibility: Needs the agentsnaps CLI (npm install -g agentsnaps, Node 18.18 o
 # AgentSnaps
 
 AgentSnaps lets the developer review what you built, visually, and send feedback back to you. Reviews are local by default: no account, no upload. The `agentsnaps` CLI starts a local web server and serves the review in the developer's browser.
+
+Use it for UI work the developer wants to look at. Do not use it for backend or logic changes with no visible output, or for a one-message tweak where one screenshot in chat is enough.
 
 ## Check the CLI first
 
@@ -56,9 +58,8 @@ Always pass `--json` and read the single JSON document on stdout: `{"ok":true,"d
 | `agentsnaps add <image...>` | Add or replace screens in the draft (`--title --key --scale --max-width --elements --explain`; declare changes with `--changed <id\|identifier\|label>` and `--changed-region "x,y,w,h:note"`, both repeatable). `show --json` lists each screen's `changes` and `highlight` mode |
 | `agentsnaps explain "<text>"` | Explain the revision, a screen (`--screen`) or an element (`--screen --element`) |
 | `agentsnaps publish` | Freeze the draft as a revision (`--summary`, `--cloud`). With `--cloud` the user is emailed a link that opens on a phone; `--no-notify` skips the email. Write a `--summary` that says what changed, it is shown to the reviewer and in that email |
-| `agentsnaps feedback --watch` | While it waits, the reviewer's status chip shows that an agent is watching (local reviews also show this machine's name), so keep it running instead of polling |
 | `agentsnaps open` | Open the review in the browser (`--no-browser` prints the URL only). `--lan` also returns `networkUrls` for a phone on the same Wi-Fi; use it only when the developer asks to review on a phone on the same Wi-Fi, and say that the link carries a secret token over plain HTTP |
-| `agentsnaps feedback` | Open comments now; `--watch --timeout <s>` waits for the next submission; `--all` includes resolved |
+| `agentsnaps feedback` | Open comments now; `--all` includes resolved. `--watch --timeout <s>` waits for the next submission; while it waits, the reviewer's status chip shows that an agent is watching (local reviews also show this machine's name), so keep it running instead of polling |
 | `agentsnaps progress "<text>"` | Tell the reviewer what you are doing now (`--step n --of m` adds a progress bar). Shown in the overlay while they wait; call it at each milestone after receiving feedback |
 | `agentsnaps resolve <id...>` | Mark comments done (`--all`, `--note`). Several comments, each with its own answer, in one call: `resolve --notes <file\|->` with a JSON object of feedback id to note. Prefer this over one call per comment |
 | `agentsnaps remove <key...>` / `reorder <key...>` | Drop screens from the draft / set their order |
