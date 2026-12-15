@@ -5,6 +5,7 @@ All notable changes to this skill are listed here. The format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Share-link comments need the developer's approval: `feedback` reports `origin` and `approved` per item and withholds the text of unapproved ones. The skill tells the agent to ignore them, never approve them itself, and mention `pendingApprovalCount`. Two new evals cover it.
 - Light and dark README banner, and an animated example of the review loop right after the introduction.
 - GitHub Copilot review instructions (`.github/copilot-instructions.md` and a path-specific file for `skills/`) that describe this repository as an Agent Skill.
 
