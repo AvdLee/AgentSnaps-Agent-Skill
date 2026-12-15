@@ -121,10 +121,6 @@ Review any skill before you install it. A skill is instructions your coding agen
 
 This repository is the public tracker for the CLI, the cloud service, the docs and the skill. Use the issue forms. Security problems go through [SECURITY.md](SECURITY.md).
 
-## Contributing
-
-This repository is a mirror. Pull requests are welcome, but the maintainer ports them into the source repository by hand, so they are not merged here directly. See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
-
 ## License
 
 The skill in `skills/agentsnaps` and the other files in this repository are MIT licensed. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). The AgentSnaps CLI and the hosted service are proprietary and not part of this repository.

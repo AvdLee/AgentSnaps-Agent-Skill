@@ -2,13 +2,7 @@
 
 Thanks for helping. The skill is only as good as its accuracy: a wrong command or flag makes an agent do the wrong thing.
 
-## This repository is a mirror
-
-The maintainer develops the skill in a source repository and a workflow mirrors `skills/agentsnaps/` and the files in this repository's root into it on every change. Because of that:
-
-- Pull requests opened here are not merged here. If your change is useful, the maintainer ports it into the source repository by hand, credits you in the commit, and the next sync brings it back.
-- Issues are handled here. This is the public tracker for the CLI, the cloud service, the docs and the skill.
-- Do not expect a merge button. A pull request that stays open is not rejected, it is waiting to be ported.
+Issues and pull requests are both handled here. This is the public tracker for the CLI, the cloud service, the docs and the skill.
 
 Read [AGENTS.md](AGENTS.md) first. It lists the hard rules (no secrets, no personal data, no internal infrastructure).
 
@@ -31,7 +25,7 @@ Read [AGENTS.md](AGENTS.md) first. It lists the hard rules (no secrets, no perso
    ```
 
 6. Add a line to `CHANGELOG.md` under "Unreleased".
-7. Open a pull request with a short summary and how you checked it.
+7. Open a pull request with a short summary and how you checked it. The maintainer reviews and merges it here.
 
 ## Quality bar
 

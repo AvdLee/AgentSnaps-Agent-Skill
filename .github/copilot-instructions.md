@@ -13,10 +13,6 @@ Read `AGENTS.md` first. The path-specific rules for the skill are in `.github/in
 - **Hygiene.** No secrets, share links, sign-in links, personal data, absolute home-directory paths or internal infrastructure names. No em dashes and no hype words.
 - **Scope.** Content that does not help an agent run a visual review does not belong here. Keep `SKILL.md` short and operational and move depth into `references/`.
 
-## Pull requests are ported, not merged
-
-This repository is a mirror: the maintainer ports accepted changes by hand and the next sync overwrites anything committed here directly. Review for correctness and tell the author that, instead of asking for follow-up work that only makes sense in a normal merge flow.
-
 ## Do not suggest
 
 - Telling the agent to install the CLI or any package itself.
