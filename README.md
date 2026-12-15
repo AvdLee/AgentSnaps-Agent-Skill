@@ -57,7 +57,7 @@ References load on demand, so the agent reads a file only when the task needs it
 
 If a method below does not work in your tool, copy `skills/agentsnaps` into the folder your tool loads skills from. Install the CLI first (see above).
 
-Verification status: these instructions are written from each tool's documented behaviour and the manifests in this repository. They are not yet verified on a published repository. The Claude Code and `npx skills` steps are the ones to test first.
+Tested from this repository: Claude Code (marketplace add and plugin install) and the `npx skills` command (installs for Claude Code, Codex and Cursor). The manual Cursor and Codex steps are written from each tool's documentation and are not tested yet; tell us if one fails.
 
 ### Claude Code
 
