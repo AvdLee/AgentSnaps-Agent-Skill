@@ -54,11 +54,12 @@ Every comment carries `point` or `element.frame`, plus `canvas` and `imageSize` 
 
 The reviewer's "Highlight changes" shows the parts you declare. Without declarations AgentSnaps diffs the screenshot against the previous revision, which also flags a moved dialog, a different toast or other content behind it. Declared regions are the main highlights; the pixel diff stays as a quieter "Other differences (not listed by the agent)" toggle (on by default only when nothing was declared).
 
-Three ways, combinable on one `agentsnaps add` (single screenshot):
+Four ways, combinable on one `agentsnaps add` (single screenshot):
 
 - `"changed": true` (and optional `"changeNote"`) on elements in the metadata file.
 - `--changed <id|identifier|label>`, repeatable. Matches an element id first, then an identifier, then a label (case-insensitive, every label match counts). An unmatched name is an error, so a typo cannot silently drop a highlight.
 - `--changed-region "x,y,w,h:note"`, repeatable, for things with no element (a toast, a gap, a removed row). Coordinates are in **points**: image pixels divided by `--scale`, the same space as element frames. A region that lies outside the screenshot is an error with the canvas size in the hint; a region that partly overlaps is clipped.
+- `--baseline <png>`: a screenshot of the same screen before your change, same viewport and scale. It is compared on this machine and never stored or uploaded. What differs becomes the highlight (also in revision 1), a declared region that is mostly unchanged shrinks to what differs, and one that matches no difference is dropped with a warning in `data.warnings`. This is the most reliable option because nobody has to guess coordinates.
 
 Declarations belong to the revision that made them: a screen carried over unchanged to the next revision has none. `agentsnaps show --json` lists `changes` and `highlight` (`declared` or `pixel-diff`) per screen, and the feedback prompt repeats the declared frames per commented screen.
 
