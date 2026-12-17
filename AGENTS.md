@@ -34,3 +34,7 @@ The skill teaches an agent to run visual reviews with the `agentsnaps` CLI. Cont
 ## Versioning
 
 The manifests (`.claude-plugin`, `.codex-plugin`, `.cursor-plugin`, `agents/openai.yaml`) carry one version, and `CHANGELOG.md` needs a heading for it. `scripts/check-repo.py` checks both.
+
+## Releases
+
+Releases are not made by hand. The CLI release pushes a `vX.Y.Z` tag here (same number as the CLI version, on the skill commit that version ships) and `.github/workflows/release.yml` turns every tag into a GitHub release. Skill installers read those releases. Manifest versions and `CHANGELOG.md` headings are separate from the tags.

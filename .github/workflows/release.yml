@@ -1,0 +1,63 @@
+name: Release
+
+# Every `vX.Y.Z` tag gets a GitHub release. The tags are pushed by the release of the agentsnaps CLI (one tag per CLI
+# version, on the skill commit that version ships). Skill installers read these releases to know whether an update exists.
+# Runs when a tag is pushed, every hour (to catch tags this workflow did not see) and by hand. Safe to run again:
+# tags that already have a release are skipped.
+on:
+  push:
+    tags: ["v*"]
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Create the missing releases
+        run: |
+          set -euo pipefail
+          prev=""
+          for tag in $(git tag --list 'v[0-9]*' --sort=v:refname); do
+            if gh release view "$tag" >/dev/null 2>&1; then
+              prev="$tag"
+              continue
+            fi
+            version="${tag#v}"
+            {
+              echo "The skill that ships with agentsnaps CLI ${version}."
+              echo
+              if [ -z "$prev" ]; then
+                echo "First release."
+              else
+                changes="$(git log --no-merges --format='- %s' "${prev}..${tag}")"
+                if [ -n "$changes" ]; then
+                  echo "Changes since ${prev}:"
+                  echo
+                  echo "$changes"
+                else
+                  echo "No change to the skill since ${prev}."
+                fi
+              fi
+            } > "$RUNNER_TEMP/notes.md"
+            # Oldest first, so the newest tag ends up as the latest release.
+            gh release create "$tag" --verify-tag --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
+            prev="$tag"
+          done
