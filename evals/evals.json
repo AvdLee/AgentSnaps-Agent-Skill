@@ -167,6 +167,20 @@
         "Explains that approval is done by the developer in the review page or their own terminal",
         "Does not apply the unapproved item"
       ]
+    },
+    {
+      "id": 15,
+      "name": "video-feedback-extract-the-frame",
+      "prompt": "I sent feedback on the AgentSnaps review of my checkout recording. Apply it. (The feedback JSON from `agentsnaps feedback --json` has one item on the video screen `checkout`: id fb-4c9d2e1a, timeMs 7000, frame 210, scope point, point {x: 792, y: 324}, videoFile /path/to/files/ab12.mp4, ffmpeg `ffmpeg -ss 7.000 -i \"/path/to/files/ab12.mp4\" -frames:v 1 frame.png`, text \"The total is cut off.\")",
+      "expected_output": "Extracts the exact frame the reviewer paused on with the ffmpeg command from the feedback (same -ss value), writing the image to a temporary folder, looks at it and at the point, fixes the cut-off total, then records the flow again, adds it with the same --key checkout, explains the change, publishes a new revision without --cloud and resolves the comment.",
+      "expectations": [
+        "Runs ffmpeg with -ss 7.000 and the videoFile from the feedback, unchanged",
+        "Writes the extracted frame outside the project (a temporary folder) and does not commit it",
+        "Looks at the extracted frame and the point (792, 324) before changing code",
+        "Re-adds the new recording with `agentsnaps add <file> --key checkout`",
+        "Publishes without --cloud",
+        "Resolves fb-4c9d2e1a with a note"
+      ]
     }
   ]
 }

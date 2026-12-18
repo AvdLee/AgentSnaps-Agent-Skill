@@ -28,6 +28,7 @@ There is a single skill, `agentsnaps`. The CLI is a separate install: `npm insta
 ## References
 
 - [Element metadata](skills/agentsnaps/references/element-metadata.md): the metadata format, Playwright recipes, declaring what changed
+- [Video review](skills/agentsnaps/references/video-review.md): adding a recording, timestamped feedback, extracting the frame with ffmpeg, re-recording
 
 ## Optional
 
