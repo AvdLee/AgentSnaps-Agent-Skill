@@ -5,6 +5,7 @@ All notable changes to this skill are listed here. The format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Transcripts for screen recordings: `agentsnaps add --video --transcript`, how to make the file locally, and the range comments (`endMs`, `quote`) the reviewer makes on words. One new eval.
 - Screen recordings: `agentsnaps add recording.mp4`, the timestamped feedback format (`timeMs`, `frame`, `point`, `ffmpeg`), extracting the exact frame with ffmpeg and re-adding with the same `--key` for a new revision. New section in `SKILL.md` and `references/video-review.md`.
 - Share-link comments need the developer's approval: `feedback` reports `origin` and `approved` per item and withholds the text of unapproved ones. The skill tells the agent to ignore them, never approve them itself, and mention `pendingApprovalCount`. Two new evals cover it.
 - Light and dark README banner, and an animated example of the review loop right after the introduction.
